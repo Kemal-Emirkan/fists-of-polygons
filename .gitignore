@@ -136,3 +136,22 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ---------------------------------------------------------------------------
+# Project additions
+# ---------------------------------------------------------------------------
+
+# IDE files (the template above already covers .vs/, *.csproj, *.sln, *.suo, *.user)
+.idea/
+.vscode/
+
+# Build output, logs and local user settings (already covered by the template above:
+# /Builds/, /Logs/, /UserSettings/, *.log)
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Intentionally NOT ignored (must be committed):
+# *.meta, Packages/manifest.json, Packages/packages-lock.json, ProjectSettings/
