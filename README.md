@@ -63,11 +63,12 @@ fists-of-polygons/
 │       ├── Tests/EditMode/    Tests für die Simulation
 │       ├── Art/  Audio/  Prefabs/  Scenes/
 │       └── Settings/  Shaders/  ScriptableObjects/
+├── Packages/, ProjectSettings/
 ├── README.md, CONTRIBUTING.md, CREDITS.md, LICENSE
 └── .editorconfig, .gitignore, .gitattributes
 ```
 
-Das Unity-Projekt (`Packages/`, `ProjectSettings/`) wird über Unity Hub angelegt.
+Die Ordner `Scenes/` und `Settings/` direkt unter `Assets/` stammen aus der URP-Vorlage von Unity.
 
 ## Meilensteine
 
@@ -164,11 +165,12 @@ fists-of-polygons/
 │       ├── Tests/EditMode/    Tests for the simulation
 │       ├── Art/  Audio/  Prefabs/  Scenes/
 │       └── Settings/  Shaders/  ScriptableObjects/
+├── Packages/, ProjectSettings/
 ├── README.md, CONTRIBUTING.md, CREDITS.md, LICENSE
 └── .editorconfig, .gitignore, .gitattributes
 ```
 
-The Unity project itself (`Packages/`, `ProjectSettings/`) is created through Unity Hub.
+The `Scenes/` and `Settings/` folders directly under `Assets/` come from the Unity URP template.
 
 ## Milestones
 
