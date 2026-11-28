@@ -27,7 +27,7 @@ Diese Regeln gelten für beide im Team (Kemal-Emirkan Akkaş, Emrecan Karatas). 
 
 - Namen klein geschrieben, mit Bindestrichen, optional mit Issue-Nummer, zum Beispiel `feature/12-hitbox-check`.
 - Feature-Branches starten immer von `dev` und sind kurzlebig. Nach dem Merge werden sie gelöscht.
-- **Kein direktes Pushen auf `main` und `dev`.** Die Schutzregeln (Ruleset) richten wir später ein, bis dahin gilt die Regel als Absprache.
+- **Kein direktes Pushen auf `main` und `dev`.** Ein Ruleset auf GitHub erzwingt das: Änderungen nur per Pull Request mit einer Freigabe.
 
 ## 3. Ablauf pro Aufgabe
 
