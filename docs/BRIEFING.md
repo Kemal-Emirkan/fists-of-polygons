@@ -1,6 +1,6 @@
 # Fists of Polygons: Projekt-Briefing v1 (2.5D-Fighting-Game im Low-Poly-PS1-Stil mit CRT-Filter)
 
-Stand: 25.11.2026 · Team: Kemal-Emirkan Akkaş, Emrecan Karatas
+Stand: 28.11.2026 · Team: Kemal-Emirkan Akkaş, Emrecan Karatas
 
 Projektname: **Fists of Polygons** (Arbeitstitel). Repo: `fists-of-polygons`.
 
@@ -8,19 +8,22 @@ Projektname: **Fists of Polygons** (Arbeitstitel). Repo: `fists-of-polygons`.
 
 ## 1. Überblick
 
-Ein 2.5D-Fighting-Game im Low-Poly-PS1-Stil mit CRT-Filter für **zwei Spieler**. Mindestens geboten wird ein **lokaler Multiplayer am selben Gerät**. Darauf aufbauend ist ein **P2P-Online-Multiplayer zwischen zwei Geräten** das Ziel, auf das wir hinarbeiten, soweit es die Zeit zulässt. Die Figuren sind 3D-Modelle, gekämpft wird aber auf einer 2D-Achse in einer 3D-Arena mit dynamischer Kamera.
+Ein 2.5D-Fighting-Game im Low-Poly-PS1-Stil mit CRT-Filter für **zwei Spieler**. Es gibt **keine Computergegner**: Das Spiel ist ein reines Mehrspielerspiel. Mindestens geboten wird ein **lokaler Multiplayer am selben Gerät**. Darauf aufbauend ist ein **P2P-Online-Multiplayer zwischen zwei Geräten** das Ziel, auf das wir hinarbeiten, soweit es die Zeit zulässt. Die Figuren sind 3D-Modelle, gekämpft wird aber auf einer 2D-Achse in einer 3D-Arena mit dynamischer Kamera.
 
-Alle Figuren teilen sich dasselbe **Grundgerüst** aus Bewegung, Hitboxen und Standard-Angriffen. Sie unterscheiden sich später durch individuelle **Spezial-Attacken und Projektile**.
+Das Kampfgefühl orientiert sich an **alten Street-Fighter- und Tekken-Teilen**: überschaubares Tempo, klare Frame-Daten, wenige Aktionen. Bewusst nicht gemeint sind sehr schnelle, animationsintensive Spiele, deren Aufwand wir nicht leisten können.
 
-Leitprinzip: **„System vor Content".** Steuerung, Kampfdynamik und Mechaniken werden zuerst an **einer Base-Stage mit einem einzigen Base-Charakter** perfektioniert. Erst danach kommt weiterer Content dazu.
+Alle Figuren teilen sich dasselbe **Grundgerüst** aus Bewegung, Hitboxen und Angriffen. Sie unterscheiden sich nur im **Aussehen** und durch **eine eigene Spezialattacke**. Die Basis sind **zwei graue Low-Poly-Charaktere**, die gleich aussehen und sich nur in der Spezialattacke unterscheiden (vergleichbar mit Ryu und Ken). Weitere Charaktere entstehen später, indem das Basis-Modell abgewandelt wird (Einfärbung, Hut, Handschuhe, Schuhe) und eine eigene Spezialattacke bekommt.
+
+Leitprinzip: **„System vor Content".** Steuerung, Kampfdynamik und Mechaniken werden zuerst an **einer Base-Stage mit den zwei Base-Charakteren** perfektioniert. Die **Auswahl von Charakter und Stage** gehört zum System und ist von Anfang an vorhanden, damit sich später beliebig viele Charaktere und Stages ergänzen lassen. Der Inhalt selbst (weitere Charaktere und Stages) ist ein Extra und kein Muss.
 
 ### Vorbilder und Inspiration
 
 | Spiel | Wofür es Vorbild ist |
 |---|---|
-| Dragon Ball FighterZ | 2.5D-Arena, dynamische Kamera, flüssiges Tempo, Effekte |
-| Street Fighter | Kernmechaniken: Hitboxen, Frame-Daten, Blocken, Rundenformat |
-| Tekken (v. a. Tekken 3) | Low-Poly-PS1-Look, 3D-Figuren in Fighting-Game-Arena |
+| Dragon Ball FighterZ | 2.5D-Arena und dynamische Kamera (nur die Kamera, nicht Tempo oder Effektaufwand) |
+| Street Fighter (ältere Teile) | Kernmechaniken: Hitboxen, Frame-Daten, Blocken, Rundenformat, Spezialattacken |
+| Tekken (v. a. Tekken 3) | Low-Poly-PS1-Look, 3D-Figuren in Fighting-Game-Arena, Tempo |
+| Mortal Kombat | Rundenanzeige mit Punkten unter der Lebensleiste |
 | JoJo's Bizarre Adventure: All-Star Battle R | Stilisierte HUD, Kamera-Inszenierung, Charakter-Persönlichkeit |
 
 Die Spiele sind **nur Inspiration**. Figuren, Modelle, Sprites, Namen und Sounds aus diesen Spielen kommen nicht ins Repo. Alle Inhalte sind eigen oder frei lizenziert.
@@ -86,22 +89,30 @@ fists-of-polygons/
 - Zwei Kämpfer in einer **3D-Arena**, bewegt wird auf einer **geraden 2D-Achse** (links/rechts, hoch/runter). Die Figuren sind 3D-Modelle (Low-Poly, PS1-Stil).
 - Die Kamera zeigt den Kampf von der Seite, mit leichter Perspektive und Bewegung (siehe Abschnitt 5).
 - Die Kämpfer sind einander **immer zugewandt**. Wechseln sie die Seite, drehen sie sich um.
-- **Rundenformat:** Best of 3, Rundentimer (Startwert 99 Sekunden), Lebensleiste pro Spieler. KO oder höhere Restleben bei Zeitablauf gewinnt die Runde.
+- **Rundenformat:** Best of 3, Rundentimer, Lebensleiste pro Spieler. KO oder höhere Restleben bei Zeitablauf gewinnt die Runde. Unter jeder Lebensleiste stehen **zwei Punkte**, die sich bei einem Rundensieg füllen. Wer zwei Runden gewinnt, hat gewonnen, eine dritte Runde gibt es dann nicht.
+- **Rundentimer wählbar:** Vor dem Kampf wählen die Spieler die Rundenzeit (Vorschlag: 30, 60, 99 Sekunden oder unendlich, Standard 99).
+- **Ablauf vor dem Kampf:** Hauptmenü, Charakterauswahl für beide Spieler, Stage-Auswahl, Kampfeinstellungen (Rundentimer), Kampf.
 
-### Aktionen (MVP, Base-Charakter)
+### Aktionen
+
+Der Funktionsumfang ist bewusst klein und für das Semester machbar. Alle Charaktere haben dieselben Aktionen, nur die Spezialattacke ist je Charakter verschieden.
 
 | Aktion | Beschreibung |
 |---|---|
 | Laufen | Vor- und zurückbewegen |
 | Springen | Senkrecht, vor und zurück |
 | Ducken | Verkleinert die Hurtbox, erlaubt Duck-Angriffe |
-| Blocken | Hohe und tiefe Blocks, Rückwärts gehalten oder Block-Taste |
+| Blocken | Stehender Block (hoch) und geduckter Block (tief), Block-Taste |
 | Leichter Angriff | Schnell, wenig Schaden |
 | Schwerer Angriff | Langsamer, mehr Schaden, mehr Rückstoß |
+| Duck-Angriffe | Leicht und schwer im Ducken. Der geduckte schwere Schlag geht nach oben |
+| Sprung-Angriffe | Leicht und schwer in der Luft |
+| Spezialattacke | Eine pro Charakter, eigene Taste, immer verfügbar |
 
-- **Keine Spezial-Attacken im MVP.** Sie kommen nach den Basismechaniken und sind je Charakter individuell.
-- **Steuerung über das Unity Input System:** Die Aktionen (Bewegen, Springen, Ducken, Leicht, Schwer, Blocken, Pause) sind in einem **Input-Actions-Asset** definiert, nicht im Code. Dazu gibt es **Control Schemes** für Tastatur links (WASD und Tasten), Tastatur rechts (Pfeiltasten und Numpad) und Gamepad. Beim Start wird jedem Spieler ein Gerät zugewiesen, jede Kombination ist möglich: zwei Spieler auf einer Tastatur, Tastatur gegen Gamepad oder zwei Gamepads. Der Code fragt nie nach Gerätetypen, sondern nur nach Aktionen.
-- Vorschlag für die Standardbelegung: Tastatur links A/D laufen, W springen, S ducken, J leicht, K schwer, L blocken. Tastatur rechts: Pfeiltasten und Numpad 1/2/3. Gamepad: Stick oder Steuerkreuz und drei Aktionstasten.
+- **Normalangriffe:** Sechs Stück (stehend, geduckt, in der Luft, jeweils leicht und schwer), für alle Charaktere gleich.
+- **Spezialattacke:** Sie liegt auf einer **eigenen Taste**, es gibt **keine Eingabefolgen** (kein Viertelkreis, keine Mehrtastenkombination). Sie ist **immer verfügbar** und wird über **längere Recovery** ausbalanciert (Risiko nach dem Einsatz), nicht über einen Meter oder eine Wartezeit. Ein Meter-System bleibt ein mögliches späteres Extra.
+- **Steuerung über das Unity Input System:** Die Aktionen (Bewegen, Springen, Ducken, Leicht, Schwer, Blocken, Spezial, Pause) sind in einem **Input-Actions-Asset** definiert, nicht im Code. Dazu gibt es **Control Schemes** für Tastatur links (WASD und Tasten), Tastatur rechts (Pfeiltasten und Numpad) und Gamepad. Beim Start wird jedem Spieler ein Gerät zugewiesen, jede Kombination ist möglich: zwei Spieler auf einer Tastatur, Tastatur gegen Gamepad oder zwei Gamepads. Der Code fragt nie nach Gerätetypen, sondern nur nach Aktionen.
+- Vorschlag für die Standardbelegung: Tastatur links A/D laufen, W springen, S ducken, J leicht, K schwer, L blocken, U Spezial. Tastatur rechts: Pfeiltasten und Numpad 1/2/3/4. Gamepad: Stick oder Steuerkreuz und vier Aktionstasten.
 - Umbelegung durch die Spieler ist ein optionales Extra (das Input System unterstützt Rebinding).
 - **Esc** pausiert und öffnet das Pausenmenü.
 
@@ -119,6 +130,12 @@ Jeder Angriff hat drei Phasen, gemessen in Frames (60 pro Sekunde):
 
 Zusätzlich pro Angriff: **Schaden, Hitstun, Blockstun, Rückstoß** (Treffer und Block). Alle diese Werte stehen in ScriptableObjects (`Assets/_Project/ScriptableObjects/`), nicht im Code.
 
+### Charaktere und Spezialattacken
+
+- Bewegung, Normalangriffe, Hurtboxen und Hitboxen sind für **alle Charaktere gleich**. Das Aussehen (Farbe, Hut, Handschuhe, Schuhe) ändert nichts am Kampf.
+- Ein Charakter ist ein **Datensatz** (ScriptableObject): Name, Modell/Material und die Spezialattacke. So lassen sich neue Charaktere ergänzen, ohne den Kampfcode anzufassen.
+- Die Spezialattacke folgt denselben Frame-Daten wie jeder Angriff (Startup, Active, Recovery). Für die beiden Basis-Charaktere ist ein klarer Unterschied vorgesehen: ein **Projektil** bei einem, ein **Nahkampfangriff** beim anderen (vergleichbar mit Feuerball und Aufwärtsschlag bei Ryu und Ken). Projektile sind Teil des Simulationszustands.
+
 ### Hitboxen
 
 - **Hurtbox:** Bereich, in dem ein Kämpfer getroffen werden kann.
@@ -128,7 +145,7 @@ Zusätzlich pro Angriff: **Schaden, Hitstun, Blockstun, Rückstoß** (Treffer un
 
 ### Zustandsautomat
 
-Jeder Kämpfer ist zu jedem Tick in genau einem Zustand: Idle, Walk, Jump, Crouch, Attack, Block, Hitstun, Blockstun, KO. Übergänge sind explizit definiert. Das macht das Verhalten nachvollziehbar und testbar.
+Jeder Kämpfer ist zu jedem Tick in genau einem Zustand: Idle, Walk, Jump, Crouch, Attack (inklusive Spezialattacke), Block, Hitstun, Blockstun, KO. Übergänge sind explizit definiert. Das macht das Verhalten nachvollziehbar und testbar.
 
 ### Eingabe
 
@@ -145,7 +162,9 @@ Jeder Kämpfer ist zu jedem Tick in genau einem Zustand: Idle, Walk, Jump, Crouc
 
 - **Dynamische Kamera:** Sie folgt dem **Mittelpunkt** zwischen beiden Spielern, zoomt je nach Abstand (näher bei kleinem Abstand, weiter bei großem), bleibt innerhalb der Stage-Grenzen und bewegt sich weich (Dämpfung).
 - Leichte Perspektive, kein starres Seitenprofil, damit der 3D-Charakter der Figuren und der Arena zur Geltung kommt.
-- **Base-Stage:** Eine Arena mit festen Grenzen (Wände), ein einfacher Hintergrund. Weitere Stages kommen nach dem MVP.
+- **Base-Stage:** Eine schlichte, leere Arena, in der man erkennt, was passiert. Sie muss nicht schön aussehen.
+- **Arena-Regeln:** Links und rechts gibt es **unsichtbare Wände**. Es gibt **keine Ringouts**, keine Seitenschritte und keine Besonderheiten im Gelände. Bewegt wird nur links/rechts, springen und ducken.
+- **Alle Stages haben dieselbe Größe und dieselbe Funktion** und unterscheiden sich nur optisch. Deshalb gibt es von Anfang an eine **Stage-Auswahl**, über die weitere Stages (jede als Datensatz) ergänzt werden können.
 - Kamera und Darstellung dürfen die Simulation nicht beeinflussen. Die Kamera liest nur Positionen.
 
 ## 6. Look: Low-Poly-PS1 und CRT
@@ -164,7 +183,8 @@ Ziel ist der Look früher 3D-Spiele (Tekken 3 als Referenz):
 
 - Der PS1-Look steckt in **Shadern und Materialien**, nicht in den Modellen allein. So lassen sich auch neue Figuren und Stages leicht anpassen.
 - Der CRT-Filter ist fester Bestandteil des Looks, aber als **Option** in den Settings an- und ausschaltbar (Barrierefreiheit und Lesbarkeit).
-- **Die UI wird getrennt von der Spielszene gerendert** (Screen Space Overlay in voller Bildschirmauflösung), damit Lebensleiste, Timer und Schrift scharf lesbar bleiben. Der CRT-Filter läuft als letzter Schritt über das Bild. Ob er auch die UI erfasst, entscheiden wir im Test in M5.
+- **Die UI wird getrennt von der Spielszene gerendert** (Screen Space Overlay in voller Bildschirmauflösung), damit Lebensleiste, Timer und Schrift scharf lesbar bleiben. Der CRT-Filter läuft als letzter Schritt über das Bild. Ob er auch die UI erfasst und ob die UI voll aufgelöst oder bewusst grob (Retro-Pixel, aber sauber und gut lesbar) dargestellt wird, entscheiden wir im Test in M5. Die UI soll einen eigenen Charme haben, darf aber nicht unter der Auflösung leiden.
+- Die **UI** soll von Anfang an ordentlich aussehen, damit sie nicht mehrfach gebaut werden muss. Charaktere und Stage dürfen dagegen zunächst schlicht bleiben.
 - Der Shader-Aufwand wird früh getestet (M5-Risiko), damit die Optik nicht die Spielbarkeit stört.
 
 ## 7. UI und Screens
@@ -172,7 +192,10 @@ Ziel ist der Look früher 3D-Spiele (Tekken 3 als Referenz):
 Wireframes entstehen in `docs/ui/`.
 
 - **Hauptmenü:** Lokal spielen (2 Spieler), Online spielen (ab M6, falls erreicht), Settings, Beenden.
-- **HUD:** Lebensleiste je Spieler, Rundenzähler, Timer, Combo-Anzeige.
+- **Charakterauswahl:** Beide Spieler wählen ihren Charakter aus einer Liste. Zu Beginn gibt es zwei Basis-Charaktere. Weitere erscheinen automatisch, sobald ihr Datensatz angelegt ist.
+- **Stage-Auswahl:** Auswahl aus einer Liste von Stages, zu Beginn nur die Base-Stage.
+- **Kampfeinstellungen:** Rundentimer wählen (Vorschlag: 30, 60, 99 Sekunden oder unendlich).
+- **HUD:** Lebensleiste je Spieler mit **zwei Rundenpunkten** darunter (füllen sich bei einem Rundensieg), Timer, Combo-Anzeige.
 - **Pause** (Esc): Weiter, Settings, zurück ins Hauptmenü.
 - **Runden- und Siegscreen:** Ergebnis, Rematch, Menü.
 - **Settings:** Audio (Master, Music, SFX), CRT-Filter an/aus, Fenstermodus/Auflösung, Steuerung (Geräte-Zuweisung für Spieler 1 und 2, Belegung anzeigen).
@@ -182,22 +205,22 @@ Wireframes entstehen in `docs/ui/`.
 
 | # | Meilenstein | Inhalt |
 |---|---|---|
-| M1 | **Setup** | Unity-Projekt mit URP und Input System, Input-Actions für zwei Spieler, Base-Stage (Blockout), Platzhalter-Kämpfer, Kamera-Grundlage |
+| M1 | **Setup** | Unity-Projekt mit URP und Input System, Input-Actions für zwei Spieler, Base-Stage (Blockout), zwei Platzhalter-Kämpfer, Kamera-Grundlage |
 | M2 | **Bewegung** | Simulation mit festem Zeitschritt, Laufen, Springen, Ducken, Zustandsautomat, zwei Spieler |
-| M3 | **Kampf** | Hitboxen/Hurtboxes, leichter und schwerer Angriff, Block, Hitstun/Blockstun, Lebensleiste, Debug-Anzeige |
-| M4 | **Spielfluss** | Rundenlogik, Timer, HUD, Menüs, Pause, Siegscreen, dynamische Kamera fertig |
-| M5 | **Look** | PS1-Shader, CRT-Filter, Low-Poly-Charakter und -Stage, Effekte, Audio |
+| M3 | **Kampf** | Hitboxen/Hurtboxes, leichte und schwere Angriffe (stehend, geduckt, Luft), Block, Hitstun/Blockstun, Spezialattacken der beiden Basis-Charaktere, Lebensleiste, Debug-Anzeige |
+| M4 | **Spielfluss** | Rundenlogik mit Rundenpunkten, wählbarer Timer, HUD, Menüs, Charakter- und Stage-Auswahl, Pause, Siegscreen, dynamische Kamera fertig |
+| M5 | **Look** | PS1-Shader, CRT-Filter, Low-Poly-Charakter mit Animationen und Low-Poly-Stage, Effekte, Audio |
 | M6 | **P2P-Online (Stretch Goal)** | Netzwerk-Prototyp mit Rollback, Verbindung zwischen zwei Geräten, Verbindungsaufbau |
 | M7 | **Abschluss** | Polish, Playtests, README, Doku, Präsentation |
 
 Die Doku (Assets, Screenshots, Probleme und Lösungen) läuft ab M1 mit und wird nicht erst in M7 geschrieben. M6 ist ein **Stretch Goal**: Nach M4 entscheiden wir gemeinsam (Go/No-Go), ob und wie früh wir damit beginnen. Wird M6 nicht rechtzeitig stabil, hat M7 Vorrang, und der lokale Modus bleibt das vollwertige Ergebnis.
 
-**Später/optional** (nur wenn Zeit bleibt, nicht vor Abschluss der Basismechaniken): Spezial-Attacken und Projektile, zweiter Charakter, weitere Stages, Tastenumbelegung.
+**Später/optional** (nur wenn Zeit bleibt, nicht vor Abschluss der Basismechaniken): weitere Charaktere (abgewandeltes Basis-Modell mit eigener Spezialattacke), weitere Stages, Spezial-Meter, Tastenumbelegung. Je mehr Charaktere und Stages, desto besser, aber nichts davon ist ein Muss.
 
 ## 9. Risiken
 
 - **Spielgefühl (Hitboxen, Frame-Daten)** lässt sich nur durch Spielen abstimmen. Playtests ab M3, Werte stehen als ScriptableObjects für schnelles Anpassen.
-- **Asset-Beschaffung:** Passende Low-Poly-Modelle und **Animationen** (Rigging, Idle, Laufen, Angriffe) sind aufwendig. Zuerst Platzhalter, Entscheidung zu Eigenbau oder freien Assets nach M3.
+- **Asset-Beschaffung:** Das Basis-Modell wird in Blender selbst gebaut und geriggt. **Animationen** (Idle, Laufen, Angriffe) sind aufwendig. Zuerst Platzhalter, Entscheidung über die Quelle der Animationen (Eigenbau, Motion Capture mit freier Software, freie Assets oder eine Mischung) nach M3. Bei fremden Tools und Assets vorher die Lizenz prüfen. Alles Eigene und Fremde kommt in `CREDITS.md`.
 - **Lizenzen:** Es dürfen nur eigene oder frei lizenzierte Assets ins öffentliche Repo (siehe 10.4).
 - **PS1-Shader in URP** können mit dem Post-Processing und der Pixel-Auflösung kollidieren. Früh testen.
 - **Determinismus:** Ganzzahl-Arithmetik macht den Code etwas umständlicher. Wir prüfen nach M2, ob sie sich bewährt (wichtig für P2P-Online), und halten das im zugehörigen Issue fest.
